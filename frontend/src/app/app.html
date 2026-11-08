@@ -1,0 +1,70 @@
+<header>
+  <div>
+    <h1>{{ i18n.t('app.title') }}</h1>
+    <p class="subtitle">{{ i18n.t('app.subtitle') }}</p>
+  </div>
+  <nav [attr.aria-label]="i18n.t('lang.label')">
+    @for (l of langs; track l) {
+      <button type="button" [class.active]="i18n.lang() === l" (click)="select(l)">
+        {{ l.toUpperCase() }}
+      </button>
+    }
+  </nav>
+</header>
+
+<main>
+  <aside [attr.aria-label]="i18n.t('controls.label')">
+    <label>
+      {{ i18n.t('controls.profile') }}
+      <select name="profile" (change)="onProfile($event)">
+        @for (p of profiles; track p) {
+          <option [value]="p" [selected]="session.profile() === p">{{ i18n.t('profile.' + p) }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      {{ i18n.t('controls.algorithm') }}
+      <select name="algo" (change)="onAlgorithm($event)">
+        @for (a of algorithms; track a) {
+          <option [value]="a" [selected]="session.algorithm() === a">{{ i18n.t('algo.' + a) }}</option>
+        }
+      </select>
+    </label>
+    <button type="button" class="clear" (click)="session.clear()">{{ i18n.t('controls.clear') }}</button>
+
+    <p class="hint">{{ i18n.t(hintKey()) }}</p>
+    @if (session.loading()) {
+      <p class="loading">{{ i18n.t('loading') }}</p>
+    }
+    @if (errorMessageKey(); as key) {
+      <p class="error" role="alert">{{ i18n.t(key) }}</p>
+    }
+    @if (session.result(); as r) {
+      <section class="stats">
+        <h2>{{ i18n.t('stats.title') }}</h2>
+        <dl>
+          <dt>{{ i18n.t('stats.distance') }}</dt>
+          <dd>{{ formatDistance(r.properties.distanceM) }}</dd>
+          <dt>{{ i18n.t('stats.duration') }}</dt>
+          <dd>{{ formatDuration(r.properties.durationS) }}</dd>
+          <dt>{{ i18n.t('stats.settled') }}</dt>
+          <dd>{{ r.properties.settledNodes }}</dd>
+          <dt>{{ i18n.t('stats.compute') }}</dt>
+          <dd>{{ r.properties.computeMs.toFixed(1) }} ms</dd>
+          <dt>{{ i18n.t('stats.snapStart') }}</dt>
+          <dd>{{ formatDistance(r.properties.start.snapDistanceM) }}</dd>
+          <dt>{{ i18n.t('stats.snapEnd') }}</dt>
+          <dd>{{ formatDistance(r.properties.end.snapDistanceM) }}</dd>
+        </dl>
+      </section>
+    }
+  </aside>
+  <app-map-view
+    [start]="startMarker()"
+    [end]="endMarker()"
+    [route]="line()"
+    [bounds]="bounds()"
+    (mapClick)="session.click($event)" />
+</main>
+
+<footer>{{ i18n.t('attribution') }}</footer>

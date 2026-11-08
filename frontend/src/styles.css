@@ -1,0 +1,6 @@
+html, body { margin: 0; }
+button.active { font-weight: bold; }
+/* Leaflet markers are plain divs (no image assets). Global because Leaflet creates the DOM outside Angular's view encapsulation. */
+.pin { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 3px rgba(0, 0, 0, 0.6); box-sizing: border-box; }
+.pin-start { background: #2e7d32; }
+.pin-end { background: #c62828; }
