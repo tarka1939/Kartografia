@@ -6,7 +6,7 @@
     "cpu" : "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics",
     "cores" : 16,
     "ramMb" : 32058,
-    "maxHeapMb" : 2048,
+    "maxHeapMb" : 4096,
     "jvm" : "OpenJDK 64-Bit Server VM 25.0.4",
     "capturedOn" : "2026-11-08"
   },
@@ -32,21 +32,21 @@
       "comparable" : true,
       "cells" : [ {
         "pairs" : 100,
-        "medianMs" : 7.38065,
-        "p95Ms" : 15.5153,
-        "meanMs" : 7.601250000000002,
+        "medianMs" : 4.7811,
+        "p95Ms" : 9.8543,
+        "meanMs" : 4.923918999999999,
         "medianSettled" : 16617.5
       }, {
         "pairs" : 100,
-        "medianMs" : 33.5663,
-        "p95Ms" : 64.1772,
-        "meanMs" : 34.698510999999996,
+        "medianMs" : 20.799500000000002,
+        "p95Ms" : 39.0093,
+        "meanMs" : 21.705674000000002,
         "medianSettled" : 67690.0
       }, {
         "pairs" : 100,
-        "medianMs" : 60.107150000000004,
-        "p95Ms" : 75.0047,
-        "meanMs" : 53.66336700000001,
+        "medianMs" : 37.690650000000005,
+        "p95Ms" : 47.0034,
+        "meanMs" : 33.98210199999998,
         "medianSettled" : 120027.0
       } ]
     }, {
@@ -54,21 +54,21 @@
       "comparable" : true,
       "cells" : [ {
         "pairs" : 100,
-        "medianMs" : 1.7465000000000002,
-        "p95Ms" : 3.7148,
-        "meanMs" : 1.9490390000000004,
+        "medianMs" : 1.1470500000000001,
+        "p95Ms" : 2.5221,
+        "meanMs" : 1.2930920000000001,
         "medianSettled" : 2152.0
       }, {
         "pairs" : 100,
-        "medianMs" : 7.55195,
-        "p95Ms" : 17.7884,
-        "meanMs" : 8.862380000000003,
+        "medianMs" : 4.74545,
+        "p95Ms" : 11.0392,
+        "meanMs" : 5.646535000000001,
         "medianSettled" : 10766.5
       }, {
         "pairs" : 100,
-        "medianMs" : 22.85685,
-        "p95Ms" : 48.1827,
-        "meanMs" : 23.967879000000007,
+        "medianMs" : 13.70035,
+        "p95Ms" : 29.6048,
+        "meanMs" : 14.824517000000005,
         "medianSettled" : 30185.0
       } ]
     }, {
@@ -76,21 +76,21 @@
       "comparable" : true,
       "cells" : [ {
         "pairs" : 100,
-        "medianMs" : 3.4564000000000004,
-        "p95Ms" : 7.964,
-        "meanMs" : 4.101755,
+        "medianMs" : 2.57465,
+        "p95Ms" : 5.3307,
+        "meanMs" : 2.8511710000000003,
         "medianSettled" : 4493.0
       }, {
         "pairs" : 100,
-        "medianMs" : 16.314349999999997,
-        "p95Ms" : 40.6661,
-        "meanMs" : 19.560416,
+        "medianMs" : 11.73215,
+        "p95Ms" : 27.2928,
+        "meanMs" : 13.640686,
         "medianSettled" : 22203.0
       }, {
         "pairs" : 100,
-        "medianMs" : 46.98925,
-        "p95Ms" : 103.1437,
-        "meanMs" : 52.74268600000001,
+        "medianMs" : 32.4458,
+        "p95Ms" : 67.8874,
+        "meanMs" : 35.341148,
         "medianSettled" : 56806.0
       } ]
     }, {
@@ -98,21 +98,65 @@
       "comparable" : true,
       "cells" : [ {
         "pairs" : 100,
-        "medianMs" : 12.9834,
-        "p95Ms" : 21.3432,
-        "meanMs" : 13.237515999999996,
+        "medianMs" : 11.6193,
+        "p95Ms" : 19.1887,
+        "meanMs" : 11.839016999999998,
         "medianSettled" : -1.0
       }, {
         "pairs" : 100,
-        "medianMs" : 42.57785,
-        "p95Ms" : 79.2614,
-        "meanMs" : 44.04037199999998,
+        "medianMs" : 35.259699999999995,
+        "p95Ms" : 67.9628,
+        "meanMs" : 37.606978000000005,
         "medianSettled" : -1.0
       }, {
         "pairs" : 100,
-        "medianMs" : 71.9765,
-        "p95Ms" : 92.3582,
-        "meanMs" : 66.70025100000002,
+        "medianMs" : 60.255399999999995,
+        "p95Ms" : 79.6195,
+        "meanMs" : 57.48829800000001,
+        "medianSettled" : -1.0
+      } ]
+    }, {
+      "name" : "graphhopper-flex",
+      "comparable" : false,
+      "cells" : [ {
+        "pairs" : 100,
+        "medianMs" : 7.13955,
+        "p95Ms" : 14.6745,
+        "meanMs" : 7.803277,
+        "medianSettled" : -1.0
+      }, {
+        "pairs" : 100,
+        "medianMs" : 31.798499999999997,
+        "p95Ms" : 68.4755,
+        "meanMs" : 34.812219,
+        "medianSettled" : -1.0
+      }, {
+        "pairs" : 100,
+        "medianMs" : 70.25975,
+        "p95Ms" : 126.6111,
+        "meanMs" : 72.19306399999999,
+        "medianSettled" : -1.0
+      } ]
+    }, {
+      "name" : "graphhopper-ch",
+      "comparable" : false,
+      "cells" : [ {
+        "pairs" : 100,
+        "medianMs" : 1.30605,
+        "p95Ms" : 1.7829,
+        "meanMs" : 1.3022750000000003,
+        "medianSettled" : -1.0
+      }, {
+        "pairs" : 100,
+        "medianMs" : 1.88545,
+        "p95Ms" : 2.4449,
+        "meanMs" : 1.8793779999999998,
+        "medianSettled" : -1.0
+      }, {
+        "pairs" : 100,
+        "medianMs" : 2.2647500000000003,
+        "p95Ms" : 3.139,
+        "meanMs" : 2.2956070000000004,
         "medianSettled" : -1.0
       } ]
     }, {
@@ -120,21 +164,21 @@
       "comparable" : true,
       "cells" : [ {
         "pairs" : 100,
-        "medianMs" : 2.21475,
-        "p95Ms" : 4.2053,
-        "meanMs" : 2.483243,
+        "medianMs" : 1.4716,
+        "p95Ms" : 2.7735,
+        "meanMs" : 1.6453340000000003,
         "medianSettled" : 2152.0
       }, {
         "pairs" : 100,
-        "medianMs" : 7.870850000000001,
-        "p95Ms" : 17.5555,
-        "meanMs" : 9.149535999999998,
+        "medianMs" : 5.19435,
+        "p95Ms" : 11.4183,
+        "meanMs" : 6.118128999999998,
         "medianSettled" : 10766.5
       }, {
         "pairs" : 100,
-        "medianMs" : 21.971,
-        "p95Ms" : 45.0143,
-        "meanMs" : 23.430421000000006,
+        "medianMs" : 14.116800000000001,
+        "p95Ms" : 29.9743,
+        "meanMs" : 15.441904000000001,
         "medianSettled" : 30185.0
       } ]
     }, {
@@ -142,21 +186,21 @@
       "comparable" : false,
       "cells" : [ {
         "pairs" : 100,
-        "medianMs" : 3.8369999999999997,
-        "p95Ms" : 4.1614,
-        "meanMs" : 3.795578999999998,
+        "medianMs" : 3.0980499999999997,
+        "p95Ms" : 3.4653,
+        "meanMs" : 3.0953830000000004,
         "medianSettled" : -1.0
       }, {
         "pairs" : 100,
-        "medianMs" : 3.86495,
-        "p95Ms" : 4.2594,
-        "meanMs" : 3.8544079999999985,
+        "medianMs" : 3.0753500000000003,
+        "p95Ms" : 3.3766,
+        "meanMs" : 3.055989000000001,
         "medianSettled" : -1.0
       }, {
         "pairs" : 100,
-        "medianMs" : 3.8142,
-        "p95Ms" : 4.3334,
-        "meanMs" : 3.8192079999999997,
+        "medianMs" : 3.0058,
+        "p95Ms" : 3.5536,
+        "meanMs" : 3.0709339999999994,
         "medianSettled" : -1.0
       } ]
     }, {
@@ -164,21 +208,21 @@
       "comparable" : false,
       "cells" : [ {
         "pairs" : 100,
-        "medianMs" : 0.2438,
-        "p95Ms" : 0.3203,
-        "meanMs" : 0.25352300000000005,
+        "medianMs" : 0.15415,
+        "p95Ms" : 0.2004,
+        "meanMs" : 0.16043599999999997,
         "medianSettled" : -1.0
       }, {
         "pairs" : 100,
-        "medianMs" : 0.24645,
-        "p95Ms" : 0.3292,
-        "meanMs" : 0.256322,
+        "medianMs" : 0.15415,
+        "p95Ms" : 0.2181,
+        "meanMs" : 0.1598989999999999,
         "medianSettled" : -1.0
       }, {
         "pairs" : 100,
-        "medianMs" : 0.25065000000000004,
-        "p95Ms" : 0.3048,
-        "meanMs" : 0.25654699999999997,
+        "medianMs" : 0.15475,
+        "p95Ms" : 0.1904,
+        "meanMs" : 0.16053300000000004,
         "medianSettled" : -1.0
       } ]
     } ]

@@ -4,13 +4,15 @@ Search time per query in ms, median / 95th percentile over pairs.
 
 | Engine | short 1-3 km | medium 3-8 km | long 8-15 km |
 |---|---|---|---|
-| dijkstra | 7.38 / 15.52 | 33.57 / 64.18 | 60.11 / 75.00 |
-| astar | 1.75 / 3.71 | 7.55 / 17.79 | 22.86 / 48.18 |
-| bidirectional-astar | 3.46 / 7.96 | 16.31 / 40.67 | 46.99 / 103.14 |
-| gds-dijkstra | 12.98 / 21.34 | 42.58 / 79.26 | 71.98 / 92.36 |
-| api-astar | 2.21 / 4.21 | 7.87 / 17.56 | 21.97 / 45.01 |
-| gds-roundtrip | 3.84 / 4.16 | 3.86 / 4.26 | 3.81 / 4.33 |
-| snap | 0.24 / 0.32 | 0.25 / 0.33 | 0.25 / 0.30 |
+| dijkstra | 4.78 / 9.85 | 20.80 / 39.01 | 37.69 / 47.00 |
+| astar | 1.15 / 2.52 | 4.75 / 11.04 | 13.70 / 29.60 |
+| bidirectional-astar | 2.57 / 5.33 | 11.73 / 27.29 | 32.45 / 67.89 |
+| gds-dijkstra | 11.62 / 19.19 | 35.26 / 67.96 | 60.26 / 79.62 |
+| graphhopper-flex | 7.14 / 14.67 | 31.80 / 68.48 | 70.26 / 126.61 |
+| graphhopper-ch | 1.31 / 1.78 | 1.89 / 2.44 | 2.26 / 3.14 |
+| api-astar | 1.47 / 2.77 | 5.19 / 11.42 | 14.12 / 29.97 |
+| gds-roundtrip | 3.10 / 3.47 | 3.08 / 3.38 | 3.01 / 3.55 |
+| snap | 0.15 / 0.20 | 0.15 / 0.22 | 0.15 / 0.19 |
 
 Nodes settled per query (median over pairs); a dash means the engine does not report it.
 
@@ -20,6 +22,8 @@ Nodes settled per query (median over pairs); a dash means the engine does not re
 | astar | 2152 | 10767 | 30185 |
 | bidirectional-astar | 4493 | 22203 | 56806 |
 | gds-dijkstra | – | – | – |
+| graphhopper-flex | – | – | – |
+| graphhopper-ch | – | – | – |
 | api-astar | 2152 | 10767 | 30185 |
 | gds-roundtrip | – | – | – |
 | snap | – | – | – |

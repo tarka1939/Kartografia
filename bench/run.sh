@@ -9,5 +9,5 @@ ROOT="$(pwd -W 2>/dev/null || pwd)"
 
 ARGS="--bench.root=$ROOT --bench.run=true --routing.preload=false --spring.main.web-application-type=none $*"
 mvn -f backend -q spring-boot:run \
-  -Dspring-boot.run.jvmArguments="-Xms2g -Xmx2g" \
+  -Dspring-boot.run.jvmArguments="-Xms4g -Xmx4g" \
   -Dspring-boot.run.arguments="$ARGS"

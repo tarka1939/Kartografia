@@ -17,7 +17,7 @@ with the method written down. Decisions: ADR-0006.
 7. `bash bench/run.sh` runs everything on the Gdańsk graph for both profiles and writes `bench/results/<profile>/`.
 8. The real run is recorded in the agent log with the numbers, the hardware and what was not controlled; snapping alone and the
    warmed-up end-to-end request time (open since F3) are reported.
-9. Stage B (GraphHopper) only after the author agrees to the new dependency; if not done, the README says so.
+9. Stage B: GraphHopper 11.1 as two engines (flexible and contraction hierarchies) in the timing tables, and a comparison table of its distance and time against ours per bucket (median, 5th to 95th percentile, pairs without a route); the pure comparison statistics are covered by hand-counted tests and the engine by an integration test on the mini network.
 
 ## Definition of done
 `mvn -f backend verify` green with the new tests; `bash bench/run.sh` completes with all engines in agreement; tables and chart in both

@@ -26,6 +26,27 @@ public final class ReportWriter {
         return sb.toString();
     }
 
+    /** One table per comparison: the route another engine found against ours, per bucket. */
+    public static String comparisonMarkdown(List<Comparison> comparisons, Lang lang) {
+        StringBuilder sb = new StringBuilder();
+        for (Comparison c : comparisons) {
+            sb.append("#### ").append(lang.comparisonTitle).append(": ").append(c.profile()).append(", ").append(c.engine()).append("\n\n");
+            sb.append(lang.comparisonCaption).append("\n\n").append(lang.comparisonHeader).append("\n|---|---|---|---|---|\n");
+            for (BucketComparison b : c.buckets()) {
+                sb.append("| ").append(b.bucket()).append(" | ").append(b.pairs()).append(" | ").append(b.notFound()).append(" | ");
+                if (Double.isNaN(b.medianDistanceRatio())) {
+                    sb.append(DASH).append(" | ").append(DASH);
+                } else {
+                    sb.append(String.format(Locale.ROOT, "%.2f (%.2f - %.2f) | %.2f", b.medianDistanceRatio(), b.p5DistanceRatio(),
+                            b.p95DistanceRatio(), b.medianTimeRatio()));
+                }
+                sb.append(" |\n");
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
+    }
+
     private interface CellFormat {
         String format(Cell cell);
     }
@@ -134,11 +155,16 @@ public final class ReportWriter {
 
     /** The generated section of a README: all profiles, their charts, and the conditions of the run. */
     public static String readmeBlock(List<BenchmarkResult> results, RunInfo info, Lang lang) {
+        return readmeBlock(results, List.of(), info, lang);
+    }
+
+    public static String readmeBlock(List<BenchmarkResult> results, List<Comparison> comparisons, RunInfo info, Lang lang) {
         StringBuilder sb = new StringBuilder();
         for (BenchmarkResult r : results) {
             sb.append(markdown(r, lang)).append("\n");
             sb.append("![").append(lang.chart).append(' ').append(r.profile()).append("](bench/results/").append(r.profile()).append("/chart.svg)\n\n");
         }
+        sb.append(comparisonMarkdown(comparisons, lang));
         Environment env = info.environment();
         BenchmarkResult first = results.get(0);
         sb.append(lang.measuredOn).append(": ").append(env.cpu()).append(", ").append(env.cores()).append(" cores, ")

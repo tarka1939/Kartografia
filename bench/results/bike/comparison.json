@@ -1,0 +1,29 @@
+{
+  "profile" : "bike",
+  "engine" : "graphhopper-flex",
+  "buckets" : [ {
+    "bucket" : "short 1-3 km",
+    "pairs" : 100,
+    "notFound" : 0,
+    "medianDistanceRatio" : 1.0048496181863924,
+    "p5DistanceRatio" : 0.8409039864053129,
+    "p95DistanceRatio" : 1.1675588369123144,
+    "medianTimeRatio" : 0.9144998648026414
+  }, {
+    "bucket" : "medium 3-8 km",
+    "pairs" : 100,
+    "notFound" : 0,
+    "medianDistanceRatio" : 1.0124387578989495,
+    "p5DistanceRatio" : 0.9322640900020425,
+    "p95DistanceRatio" : 1.129524911264463,
+    "medianTimeRatio" : 0.8961563680150113
+  }, {
+    "bucket" : "long 8-15 km",
+    "pairs" : 100,
+    "notFound" : 0,
+    "medianDistanceRatio" : 1.0111874283061235,
+    "p5DistanceRatio" : 0.9482970772266621,
+    "p95DistanceRatio" : 1.1339288202778814,
+    "medianTimeRatio" : 0.886131007751326
+  } ]
+}

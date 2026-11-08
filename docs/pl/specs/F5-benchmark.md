@@ -17,7 +17,7 @@ z opisaną metodą. Decyzje: ADR-0006.
 7. `bash bench/run.sh` uruchamia całość na grafie Gdańska dla obu profili i zapisuje `bench/results/<profil>/`.
 8. Prawdziwy przebieg jest opisany w dzienniku agenta z liczbami, sprzętem i tym, czego nie kontrolowano; podane jest samo przyciąganie
    i czas rozgrzanego żądania od początku do końca (otwarte od F3).
-9. Etap B (GraphHopper) dopiero po zgodzie autora na nową zależność; jeśli niewykonany, README to mówi.
+9. Etap B: GraphHopper 11.1 jako dwa silniki (elastyczny i z hierarchiami kontrakcji) w tabelach czasu oraz tabela porównawcza jego dystansu i czasu z naszymi w każdym przedziale (mediana, 5. do 95. percentyl, pary bez trasy); czyste statystyki porównania pokrywają ręcznie policzone testy, a silnik test integracyjny na sieci mini.
 
 ## Definicja ukończenia
 `mvn -f backend verify` zielone z nowymi testami; `bash bench/run.sh` kończy się ze zgodnością wszystkich silników; tabele i wykres w obu

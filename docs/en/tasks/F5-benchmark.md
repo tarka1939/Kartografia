@@ -8,6 +8,9 @@
 - [x] All backend tests green (135)
 - [x] Real run on Gdańsk, both profiles; numbers and caveats in the agent log
 - [x] README tables and chart (EN + PL), agent-log entry
-- [ ] Stage B: GraphHopper (needs the author's permission for the dependency)
+- [x] Author agreed to the GraphHopper dependency (chat, 2026-11-08)
+- [x] Stage B tests first: comparison statistics, GraphHopper engine on the mini network
+- [x] Stage B: `RouteComparison`, `GraphHopperEngine`, report tables, 4 GB heap
+- [x] Stage B: full run, numbers and differences in the agent log and README
 - [ ] Why bidirectional A* is slower than A* here, and why the A* time ratio is smaller than its node ratio: not investigated
 - [ ] Cause of the run-to-run variation (up to 54%): not found

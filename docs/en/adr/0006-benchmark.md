@@ -25,8 +25,16 @@ Status: accepted (F5). Builds on ADR-0003 (algorithms, cost) and ADR-0004 (graph
    the database), so both sides search an identical weighted graph. GDS A* is left out: as far as I know it takes a haversine heuristic
    over latitude and longitude properties and cannot scale it to seconds, so with a time cost it would not be admissible. Not checked in
    the GDS documentation; the harness would have to be extended if that turns out to be wrong.
-7. **GraphHopper (stage B, needs the author's permission to add the dependency and build its graph).** It uses its own cost model and its
-   own snapping, so the comparison is distance and time of the route found, not equality. Differences are described, not adjusted away.
+7. **GraphHopper 11.1 (stage B; the author agreed to the dependency and to building its graph from the local PBF).** In process, built-in `foot`
+   and `bike` models, two engines on one instance: `graphhopper-flex` (contraction hierarchies disabled, a search on the unpreprocessed
+   graph, the nearest thing to ours) and `graphhopper-ch` (contraction hierarchies, which need preprocessing; their import time is
+   reported). GraphHopper has its own cost model, its own snapping and its own graph, so equality is not expected: it is not part of
+   the agreement check, and a separate table gives, per bucket, the median and 5th to 95th percentile of GraphHopper's distance and time
+   divided by ours, plus the pairs it found no route for. The differences are described, not adjusted away. Two known sources: the
+   GraphHopper graph is built from the whole Pomorskie extract, not clipped to our bounding box (clipping needs a tool I do not have), so
+   a route may leave the box; and its speeds and priorities differ from ours. Its charged time is the wall time of `hopper.route` (snapping,
+   search and response building), so the like-for-like row from our side is `api-astar`, not the search-only rows. The heap of the
+   benchmark JVM is raised to 4 GB for this reason.
 8. **Output** in `bench/results/<profile>/`: `results.json` (all numbers), `results.md` (table), `chart.svg` (median time per engine and
    bucket on a log axis). The README tables are rewritten between `<!-- bench:start -->` and `<!-- bench:end -->` markers in both
    languages by the same command (`bash bench/run.sh`).

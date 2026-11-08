@@ -10,23 +10,23 @@
 <text x="64" y="154.0" text-anchor="end">10</text>
 <line x1="70" y1="50.0" x2="740" y2="50.0" stroke="#dddddd"/>
 <text x="64" y="54.0" text-anchor="end">100</text>
-<rect class="bar" data-engine="dijkstra" data-bucket="short 1-3 km" data-ms="7.3807" x="82" y="163.2" width="37" height="186.8" fill="#3b6ea5"/>
-<rect class="bar" data-engine="astar" data-bucket="short 1-3 km" data-ms="1.7465" x="121" y="225.8" width="37" height="124.2" fill="#d98324"/>
-<rect class="bar" data-engine="bidirectional-astar" data-bucket="short 1-3 km" data-ms="3.4564" x="160" y="196.1" width="37" height="153.9" fill="#2f8f5b"/>
-<rect class="bar" data-engine="gds-dijkstra" data-bucket="short 1-3 km" data-ms="12.9834" x="199" y="138.7" width="37" height="211.3" fill="#8e5ea2"/>
-<rect class="bar" data-engine="api-astar" data-bucket="short 1-3 km" data-ms="2.2148" x="238" y="215.5" width="37" height="134.5" fill="#b8433f"/>
+<rect class="bar" data-engine="dijkstra" data-bucket="short 1-3 km" data-ms="4.7811" x="82" y="182.0" width="37" height="168.0" fill="#3b6ea5"/>
+<rect class="bar" data-engine="astar" data-bucket="short 1-3 km" data-ms="1.1471" x="121" y="244.0" width="37" height="106.0" fill="#d98324"/>
+<rect class="bar" data-engine="bidirectional-astar" data-bucket="short 1-3 km" data-ms="2.5747" x="160" y="208.9" width="37" height="141.1" fill="#2f8f5b"/>
+<rect class="bar" data-engine="gds-dijkstra" data-bucket="short 1-3 km" data-ms="11.6193" x="199" y="143.5" width="37" height="206.5" fill="#8e5ea2"/>
+<rect class="bar" data-engine="api-astar" data-bucket="short 1-3 km" data-ms="1.4716" x="238" y="233.2" width="37" height="116.8" fill="#b8433f"/>
 <text x="179" y="368" text-anchor="middle">short 1-3 km</text>
-<rect class="bar" data-engine="dijkstra" data-bucket="medium 3-8 km" data-ms="33.5663" x="305" y="97.4" width="37" height="252.6" fill="#3b6ea5"/>
-<rect class="bar" data-engine="astar" data-bucket="medium 3-8 km" data-ms="7.5520" x="344" y="162.2" width="37" height="187.8" fill="#d98324"/>
-<rect class="bar" data-engine="bidirectional-astar" data-bucket="medium 3-8 km" data-ms="16.3143" x="383" y="128.7" width="37" height="221.3" fill="#2f8f5b"/>
-<rect class="bar" data-engine="gds-dijkstra" data-bucket="medium 3-8 km" data-ms="42.5779" x="422" y="87.1" width="37" height="262.9" fill="#8e5ea2"/>
-<rect class="bar" data-engine="api-astar" data-bucket="medium 3-8 km" data-ms="7.8709" x="461" y="160.4" width="37" height="189.6" fill="#b8433f"/>
+<rect class="bar" data-engine="dijkstra" data-bucket="medium 3-8 km" data-ms="20.7995" x="305" y="118.2" width="37" height="231.8" fill="#3b6ea5"/>
+<rect class="bar" data-engine="astar" data-bucket="medium 3-8 km" data-ms="4.7455" x="344" y="182.4" width="37" height="167.6" fill="#d98324"/>
+<rect class="bar" data-engine="bidirectional-astar" data-bucket="medium 3-8 km" data-ms="11.7322" x="383" y="143.1" width="37" height="206.9" fill="#2f8f5b"/>
+<rect class="bar" data-engine="gds-dijkstra" data-bucket="medium 3-8 km" data-ms="35.2597" x="422" y="95.3" width="37" height="254.7" fill="#8e5ea2"/>
+<rect class="bar" data-engine="api-astar" data-bucket="medium 3-8 km" data-ms="5.1944" x="461" y="178.4" width="37" height="171.6" fill="#b8433f"/>
 <text x="402" y="368" text-anchor="middle">medium 3-8 km</text>
-<rect class="bar" data-engine="dijkstra" data-bucket="long 8-15 km" data-ms="60.1072" x="528" y="72.1" width="37" height="277.9" fill="#3b6ea5"/>
-<rect class="bar" data-engine="astar" data-bucket="long 8-15 km" data-ms="22.8569" x="567" y="114.1" width="37" height="235.9" fill="#d98324"/>
-<rect class="bar" data-engine="bidirectional-astar" data-bucket="long 8-15 km" data-ms="46.9893" x="606" y="82.8" width="37" height="267.2" fill="#2f8f5b"/>
-<rect class="bar" data-engine="gds-dijkstra" data-bucket="long 8-15 km" data-ms="71.9765" x="645" y="64.3" width="37" height="285.7" fill="#8e5ea2"/>
-<rect class="bar" data-engine="api-astar" data-bucket="long 8-15 km" data-ms="21.9710" x="684" y="115.8" width="37" height="234.2" fill="#b8433f"/>
+<rect class="bar" data-engine="dijkstra" data-bucket="long 8-15 km" data-ms="37.6907" x="528" y="92.4" width="37" height="257.6" fill="#3b6ea5"/>
+<rect class="bar" data-engine="astar" data-bucket="long 8-15 km" data-ms="13.7004" x="567" y="136.3" width="37" height="213.7" fill="#d98324"/>
+<rect class="bar" data-engine="bidirectional-astar" data-bucket="long 8-15 km" data-ms="32.4458" x="606" y="98.9" width="37" height="251.1" fill="#2f8f5b"/>
+<rect class="bar" data-engine="gds-dijkstra" data-bucket="long 8-15 km" data-ms="60.2554" x="645" y="72.0" width="37" height="278.0" fill="#8e5ea2"/>
+<rect class="bar" data-engine="api-astar" data-bucket="long 8-15 km" data-ms="14.1168" x="684" y="135.0" width="37" height="215.0" fill="#b8433f"/>
 <text x="625" y="368" text-anchor="middle">long 8-15 km</text>
 <rect x="70" y="390" width="12" height="12" fill="#3b6ea5"/>
 <text x="88" y="400">dijkstra</text>

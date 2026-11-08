@@ -26,8 +26,16 @@ Status: przyjęty (F5). Opiera się na ADR-0003 (algorytmy, koszt) i ADR-0004 (g
    bez zapisów do bazy), więc obie strony przeszukują identyczny graf ważony. GDS A* pominięto: o ile wiem, przyjmuje heurystykę
    haversine na właściwościach szerokości i długości i nie da się jej przeskalować na sekundy, więc przy koszcie czasowym nie byłaby
    dopuszczalna. Nie sprawdzone w dokumentacji GDS; jeśli okaże się to błędne, harness trzeba rozszerzyć.
-7. **GraphHopper (etap B, wymaga zgody autora na dodanie zależności i zbudowanie jego grafu).** Ma własny model kosztu i własne
-   przyciąganie, więc porównujemy dystans i czas znalezionej trasy, a nie równość. Różnice opisujemy, nie „poprawiamy”.
+7. **GraphHopper 11.1 (etap B; autor zgodził się na zależność i zbudowanie jego grafu z lokalnego PBF).** W procesie, wbudowane modele `foot`
+   i `bike`, dwa silniki na jednej instancji: `graphhopper-flex` (hierarchie kontrakcji wyłączone, wyszukiwanie na grafie bez
+   przetwarzania wstępnego, najbliższe naszemu) i `graphhopper-ch` (hierarchie kontrakcji, wymagają przetwarzania wstępnego; czas importu
+   jest raportowany). GraphHopper ma własny model kosztu, własne przyciąganie i własny graf, więc równości się nie spodziewamy: nie wchodzi
+   w sprawdzanie zgodności, a osobna tabela podaje dla każdego przedziału medianę i zakres 5. do 95. percentyla dystansu i czasu
+   GraphHoppera podzielonych przez nasze oraz liczbę par, dla których nie znalazł trasy. Różnice opisujemy, nie „poprawiamy”. Dwa znane
+   źródła: graf GraphHoppera powstaje z całego wycinka Pomorskiego, bez przycięcia do naszego prostokąta (przycięcie wymaga narzędzia,
+   którego nie mam), więc trasa może wyjść poza prostokąt; oraz jego prędkości i priorytety różnią się od naszych. Jego zmierzony czas to
+   czas zegarowy `hopper.route` (przyciąganie, wyszukiwanie i budowa odpowiedzi), więc porównywalny wiersz po naszej stronie to `api-astar`,
+   a nie wiersze z samym wyszukiwaniem. Z tego powodu sterta JVM benchmarku jest podniesiona do 4 GB.
 8. **Wyjście** w `bench/results/<profil>/`: `results.json` (wszystkie liczby), `results.md` (tabela), `chart.svg` (mediana czasu na silnik
    i przedział, oś logarytmiczna). Tabele w README są nadpisywane między znacznikami `<!-- bench:start -->` i `<!-- bench:end -->`
    w obu językach tym samym poleceniem (`bash bench/run.sh`).
