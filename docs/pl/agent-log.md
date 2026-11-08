@@ -1,5 +1,11 @@
 # Dziennik agenta
 
+## 2026-11-08: Przegląd końcowy i zrzuty ekranu w README
+- Dodano do obu README zrzut ekranu działającej aplikacji (trasa rowerowa przez Gdańsk, A*, interfejs po angielsku i po polsku), w `docs/img/`. Zrobiony w wbudowanej przeglądarce na prawdziwym backendzie i grafie; JPEG 800x500, nie GIF (moje narzędzia nie nagrywają). Trasa: 5,85 km, 7 808 odwiedzonych węzłów, 12,3 ms. Przełączanie języka i rysowanie trasy zadziałały w tej sesji; sprawdzenia przypadku błędu z F4 nie powtarzałem.
+- Ponownie uruchomiono polecenia stojące za kryteriami: `mvn -f backend verify` 141 testów zielonych (wcześniej dziś, po ostatniej zmianie kodu; w `backend/` nic się potem nie zmieniło), build frontendu zielony i 28 testów frontendu zielonych, parytet dokumentów OK, kontener Neo4j zdrowy, CI zielone dla commita etapu B.
+- Niesprawdzone w tym przeglądzie: dowody dla poszczególnych kryteriów F1-F4 to wcześniejsze wpisy dziennika i istniejące testy; nie czytałem ponownie każdego testu względem każdego kryterium. Znane braki: dwa otwarte pytania F5, niesprawdzone twierdzenie o GDS A*, jedna maszyna.
+- Bramka: brak. Opcjonalny następny krok: rozszerzenie o sieć neuronową, tylko jeśli autor tego chce.
+
 ## 2026-11-08: F5 benchmark (etap B: GraphHopper)
 - Zrobione: GraphHopper 11.1 (`graphhopper-core`, zgoda autora na czacie) w procesie, graf zbudowany z całego `pomorskie-2026-11-08.osm.pbf` z wbudowanymi modelami `foot` i `bike`; import razem z przygotowaniem hierarchii kontrakcji dla obu profili trwał 73,6 s (pierwszy przebieg, potem `data/gh-cache`). Nowe: `GraphHopperEngines`, `GraphHopperEngine` (`graphhopper-flex`, `graphhopper-ch`), `RouteComparison`, tabele porównania w README i `bench/results/<profil>/comparison.{md,json}`; sterta podniesiona do 4 GB.
 - Testy najpierw (nie kompilowały się przed kodem): `RouteComparisonTest` (5, ręcznie policzone stosunki) i `GraphHopperEngineTest` (sieć mini, tryb elastyczny i CH zgodne w granicach 1 m). Wynik: 141 testów backendu zielonych. Sprawdzenie, czy testy mają zęby: zamiana lat i lon w zapytaniu do GraphHoppera przewróciła `GraphHopperEngineTest`; cofnięte. Czytnik GraphHoppera odrzuca `mini.osm` z komentarzami, więc test podaje mu kopię bez komentarzy.

@@ -5,6 +5,10 @@ bidirectional A* implementations compared against Neo4j GDS and GraphHopper. Pol
 
 Status: F0 (skeleton), F1 (import), F2 (algorithms), F3 (API), F4 (frontend) and F5 (benchmark against GDS and GraphHopper) done. See `docs/en/`.
 
+![Bike route in Gdańsk, A*, English UI](docs/img/app-en.jpg)
+
+A* route for the bike profile across Gdańsk: 5.85 km, 7 808 nodes settled, 12.3 ms search time. The map is © OpenStreetMap contributors.
+
 ## Run
 ```bash
 docker compose up -d --wait        # Neo4j 5 + GDS (browser: http://localhost:7474)

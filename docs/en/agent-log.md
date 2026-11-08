@@ -1,5 +1,11 @@
 # Agent log
 
+## 2026-11-08: Final review and README screenshots
+- Added a screenshot of the running app (bike route across Gdańsk, A*, English and Polish UI) to both READMEs, in `docs/img/`. Taken in the built-in browser against the real backend and graph; 800x500 JPEG, not a GIF (my tools cannot record one). The route: 5.85 km, 7 808 nodes settled, 12.3 ms. The language switch and route drawing worked in this session; I did not repeat the error-case check from F4.
+- Re-ran the commands behind the criteria: `mvn -f backend verify` 141 tests green (earlier today, after the last code change; nothing in `backend/` changed since), frontend build green and 28 frontend tests green, docs parity OK, Neo4j container healthy, CI green for the stage B commit.
+- Not re-verified in this review: the per-criterion evidence for F1-F4 is the earlier agent-log entries and the tests that exist; I did not re-read every test against every criterion. Known gaps carried over: the two open F5 questions, the unverified GDS A* claim, one machine only.
+- Gate: none. Optional next step: the neural-network extension, only if the author wants it.
+
 ## 2026-11-08: F5 benchmark (stage B: GraphHopper)
 - Done: GraphHopper 11.1 (`graphhopper-core`, approved by the author in chat) in process, graph built from the whole `pomorskie-2026-11-08.osm.pbf` with its built-in `foot` and `bike` custom models; import plus contraction hierarchy preparation for both profiles took 73.6 s (first run, `data/gh-cache` afterwards). New: `GraphHopperEngines`, `GraphHopperEngine` (`graphhopper-flex`, `graphhopper-ch`), `RouteComparison`, comparison tables in the README and `bench/results/<profile>/comparison.{md,json}`; heap raised to 4 GB.
 - Tests first (they did not compile before the code): `RouteComparisonTest` (5, hand-counted ratios) and `GraphHopperEngineTest` (mini network, flexible and CH agree within 1 m). Result: 141 backend tests green. Tests-have-teeth: swapping lat and lon in the GraphHopper request made `GraphHopperEngineTest` fail; reverted. GraphHopper's reader rejects the commented `mini.osm`, so the test feeds it a comment-free copy.

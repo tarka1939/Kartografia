@@ -5,6 +5,10 @@ A* dwukierunkowego, porównanymi z Neo4j GDS i GraphHopperem. Wersja angielska: 
 
 Status: F0 (szkielet), F1 (import), F2 (algorytmy), F3 (API), F4 (frontend) i F5 (benchmark z GDS i GraphHopperem) zakończone. Zobacz `docs/pl/`.
 
+![Trasa rowerowa w Gdańsku, A*, interfejs po polsku](docs/img/app-pl.jpg)
+
+Trasa A* dla profilu rowerowego przez Gdańsk: 5,85 km, 7 808 odwiedzonych węzłów, 12,3 ms wyszukiwania. Mapa © współtwórcy OpenStreetMap.
+
 ## Uruchomienie
 ```bash
 docker compose up -d --wait        # Neo4j 5 + GDS (przeglądarka: http://localhost:7474)
