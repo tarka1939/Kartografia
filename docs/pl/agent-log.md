@@ -13,7 +13,8 @@
 
 ## 2026-11-08: Repozytorium git i GitHub
 - Autor zapytał, dlaczego nie ma repozytorium, i polecił utworzyć oba. Zaniechanie było moje: plan F0 zawierał `git init`, nigdy go nie wykonałem i raportowałem „nic nie zatwierdzone”, nie zaznaczając, że to luka. Utworzono lokalne repozytorium git i prywatne repozytorium GitHub oraz wypchnięto F0–F4 jako osobne commity. Prywatne, bo autor nie wskazał; można je później upublicznić.
-- CI: workflow jest widoczny jako aktywny, ale ok. 10 minut po wypchnięciu `gh run list` nadal nie pokazywało żadnego uruchomienia. Nie ustaliłem dlaczego (najpierw sprawdzić ustawienia Actions lub rozliczenia konta). CI nadal więc nigdy się nie uruchomiło.
+- CI: workflow jest widoczny jako aktywny, ale ok. 10 minut po wypchnięciu `gh run list` nadal nie pokazywało żadnego uruchomienia. Nie ustaliłem dlaczego.
+- Sprostowanie (później tego samego dnia): dwa pierwsze uruchomienia CI jednak się pojawiły, z opóźnieniem kilku minut po tym, jak przestałem patrzeć, i oba zakończyły się sukcesem. Moje „CI nigdy się nie uruchomiło” było błędne; sprawdziłem za wcześnie i wyciągnąłem zbyt daleki wniosek. Nie sprawdziłem, które kroki workflow faktycznie wykonuje.
 
 ## 2026-11-08: F4 frontend
 - Zrobione: ADR-0005, specyfikacja i zadania F4; `RoutingApi` (tylko kody błędów, nigdy komunikaty), `RouteSession` (kolejność kliknięć, `switchMap`, więc liczy się tylko ostatnie żądanie), `MapView` (Leaflet, kafelki OSM, GeoJSON `[lon, lat]` zamieniany dla Leaflet), panel statystyk, tłumaczenia PL/EN każdego napisu w interfejsie i każdego kodu błędu API, proxy deweloperskie `/api` do `localhost:8080`.
