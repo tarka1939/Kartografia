@@ -1,0 +1,10 @@
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+data/
+bench/out/
+.idea/
+.vscode/
+*.pbf
+.claude/settings.local.json
