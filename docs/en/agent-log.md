@@ -2,6 +2,7 @@
 
 ## 2026-11-08: Git and GitHub repository
 - The author asked why there was no repository and told me to create both. The omission was mine: the F0 plan listed `git init`, I never did it, and I reported "nothing committed" without flagging it as a gap. Created the local git repository and a private GitHub repository, and pushed F0 to F4 as separate commits. Private because the author did not say; it can be made public later.
+- CI: the workflow is listed as active, but about 10 minutes after the push `gh run list` still showed no run. I did not find out why (Actions settings or billing for the account are the first things to check). CI has therefore still never run.
 
 ## 2026-11-08: F4 frontend
 - Done: ADR-0005, F4 spec and tasks; `RoutingApi` (error codes only, never messages), `RouteSession` (click sequence, `switchMap` so only the latest request counts), `MapView` (Leaflet, OSM tiles, GeoJSON `[lon, lat]` swapped for Leaflet), statistics panel, PL/EN translations for every UI string and every API error code, dev proxy `/api` to `localhost:8080`.
