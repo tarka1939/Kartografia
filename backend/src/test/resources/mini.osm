@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Hand-made test network (about 54.35N, 18.65E). Test bbox: lat 54.340..54.370, lon 18.640..18.680.
+  Expected: 18 junctions, 16 segments. See docs/en/specs/F1-import.md.
+  way 100 residential n1-n2-n3-n4 (n2 crosses way 101, n3 is intermediate)
+  way 101 residential n5-n2-n6
+  way 102 residential oneway=yes n4-n7
+  way 103 residential oneway=yes + oneway:bicycle=no n7-n8
+  way 104 residential roundabout ring n9-n10-n11-n12-n9 (n10 joins way 105)
+  way 105 residential n10-n13
+  way 106 motorway n14-n15 (excluded)
+  way 107 footway n8-n16 (no bikes)
+  way 108 steps n16-n17 (no bikes)
+  way 109 residential oneway=-1 n17-n18 (edge must point n18 -> n17)
+  way 110 service access=private n18-n19 (excluded)
+  way 111 cycleway n6-n20
+  way 112 residential oneway=yes cycleway=opposite_lane n20-n25 (bikes both ways)
+  way 114 residential n25-n26-n22-n23-n24 where n22 is outside the bbox (clipped in two runs)
+-->
+<osm version="0.6" generator="hand">
+  <node id="1" lat="54.350" lon="18.650"/>
+  <node id="2" lat="54.350" lon="18.651"/>
+  <node id="3" lat="54.350" lon="18.652"/>
+  <node id="4" lat="54.350" lon="18.653"/>
+  <node id="5" lat="54.349" lon="18.651"/>
+  <node id="6" lat="54.351" lon="18.651"/>
+  <node id="7" lat="54.350" lon="18.654"/>
+  <node id="8" lat="54.350" lon="18.655"/>
+  <node id="9" lat="54.352" lon="18.652"/>
+  <node id="10" lat="54.352" lon="18.653"/>
+  <node id="11" lat="54.353" lon="18.653"/>
+  <node id="12" lat="54.353" lon="18.652"/>
+  <node id="13" lat="54.352" lon="18.654"/>
+  <node id="14" lat="54.346" lon="18.650"/>
+  <node id="15" lat="54.346" lon="18.651"/>
+  <node id="16" lat="54.349" lon="18.655"/>
+  <node id="17" lat="54.348" lon="18.655"/>
+  <node id="18" lat="54.347" lon="18.655"/>
+  <node id="19" lat="54.346" lon="18.655"/>
+  <node id="20" lat="54.351" lon="18.652"/>
+  <node id="22" lat="54.351" lon="18.700"/>
+  <node id="23" lat="54.351" lon="18.656"/>
+  <node id="24" lat="54.351" lon="18.657"/>
+  <node id="25" lat="54.351" lon="18.653"/>
+  <node id="26" lat="54.351" lon="18.654"/>
+
+  <way id="100"><nd ref="1"/><nd ref="2"/><nd ref="3"/><nd ref="4"/><tag k="highway" v="residential"/></way>
+  <way id="101"><nd ref="5"/><nd ref="2"/><nd ref="6"/><tag k="highway" v="residential"/></way>
+  <way id="102"><nd ref="4"/><nd ref="7"/><tag k="highway" v="residential"/><tag k="oneway" v="yes"/></way>
+  <way id="103"><nd ref="7"/><nd ref="8"/><tag k="highway" v="residential"/><tag k="oneway" v="yes"/><tag k="oneway:bicycle" v="no"/></way>
+  <way id="104"><nd ref="9"/><nd ref="10"/><nd ref="11"/><nd ref="12"/><nd ref="9"/><tag k="highway" v="residential"/><tag k="junction" v="roundabout"/></way>
+  <way id="105"><nd ref="10"/><nd ref="13"/><tag k="highway" v="residential"/></way>
+  <way id="106"><nd ref="14"/><nd ref="15"/><tag k="highway" v="motorway"/></way>
+  <way id="107"><nd ref="8"/><nd ref="16"/><tag k="highway" v="footway"/></way>
+  <way id="108"><nd ref="16"/><nd ref="17"/><tag k="highway" v="steps"/></way>
+  <way id="109"><nd ref="17"/><nd ref="18"/><tag k="highway" v="residential"/><tag k="oneway" v="-1"/></way>
+  <way id="110"><nd ref="18"/><nd ref="19"/><tag k="highway" v="service"/><tag k="access" v="private"/></way>
+  <way id="111"><nd ref="6"/><nd ref="20"/><tag k="highway" v="cycleway"/></way>
+  <way id="112"><nd ref="20"/><nd ref="25"/><tag k="highway" v="residential"/><tag k="oneway" v="yes"/><tag k="cycleway" v="opposite_lane"/></way>
+  <way id="114"><nd ref="25"/><nd ref="26"/><nd ref="22"/><nd ref="23"/><nd ref="24"/><tag k="highway" v="residential"/></way>
+</osm>
