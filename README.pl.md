@@ -10,6 +10,9 @@ Status: F0 (szkielet), F1 (import), F2 (algorytmy), F3 (API), F4 (frontend) i F5
 Trasa A* dla profilu rowerowego przez Gdańsk: 5,85 km, 7 808 odwiedzonych węzłów, 12,3 ms wyszukiwania. Mapa © współtwórcy OpenStreetMap.
 
 ## Uruchomienie
+Jednym kliknięciem w Windows: dwukrotnie kliknij `start.cmd` w katalogu głównym repozytorium. Uruchamia Neo4j, przy pierwszym starcie importuje graf (potrzebny plik `.osm.pbf` z Geofabrik w `data/`), startuje API i frontend i otwiera http://localhost:4200. Wymaga Docker Desktop, JDK 21+ z Mavenem i Node.js. Porty 8080 i 4200 muszą być wolne.
+
+Krok po kroku:
 ```bash
 docker compose up -d --wait        # Neo4j 5 + GDS (przeglądarka: http://localhost:7474)
 mvn -f backend verify              # budowanie i testy backendu

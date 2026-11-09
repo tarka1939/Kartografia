@@ -10,6 +10,9 @@ Status: F0 (skeleton), F1 (import), F2 (algorithms), F3 (API), F4 (frontend) and
 A* route for the bike profile across Gdańsk: 5.85 km, 7 808 nodes settled, 12.3 ms search time. The map is © OpenStreetMap contributors.
 
 ## Run
+One click on Windows: double-click `start.cmd` in the repository root. It starts Neo4j, imports the graph on the first run (needs a Geofabrik `.osm.pbf` in `data/`), starts the API and the frontend, and opens http://localhost:4200. Needs Docker Desktop, JDK 21+ with Maven, and Node.js. Ports 8080 and 4200 must be free.
+
+Step by step:
 ```bash
 docker compose up -d --wait        # Neo4j 5 + GDS (browser: http://localhost:7474)
 mvn -f backend verify              # backend build + tests
