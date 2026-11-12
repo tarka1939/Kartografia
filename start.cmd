@@ -64,9 +64,15 @@ echo Waiting for the frontend on http://localhost:4200 ...
 timeout /t 3 /nobreak >nul
 powershell -NoProfile -Command "try { (Invoke-WebRequest -UseBasicParsing http://localhost:4200 -TimeoutSec 2).StatusCode } catch { exit 1 }" >nul 2>&1
 if errorlevel 1 goto :wait
+
+echo Waiting for the API to load the graph (http://localhost:8080/api/meta) ...
+:waitapi
+timeout /t 3 /nobreak >nul
+powershell -NoProfile -Command "try { (Invoke-WebRequest -UseBasicParsing http://localhost:8080/api/meta -TimeoutSec 2).StatusCode } catch { exit 1 }" >nul 2>&1
+if errorlevel 1 goto :waitapi
 start "" http://localhost:4200
 
 echo.
-echo Running. The map answers once the API window says "Started RoutingApplication".
+echo Running. The map is ready.
 echo To stop: close the "Kartografia API" and "Kartografia frontend" windows, then run: docker compose stop
 pause
