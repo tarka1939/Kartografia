@@ -3,6 +3,14 @@
 Bike and foot routing on an OpenStreetMap graph of Gdańsk stored in Neo4j, with custom Dijkstra, A* and
 bidirectional A* implementations compared against Neo4j GDS and GraphHopper. Polish version: [README.pl.md](README.pl.md).
 
+## What it solves
+Finding a route means searching a large graph (over 160,000 junctions for Gdańsk) while someone waits. This project shows
+what makes that fast. It turns real OpenStreetMap data into a bike and foot network, finds routes with algorithms
+written from scratch, and measures them on the same queries as two established engines. You can try every algorithm on a
+map and see how many junctions each one had to search.
+
+Built with Java 21, Spring Boot, Neo4j and Angular.
+
 Status: F0 (skeleton), F1 (import), F2 (algorithms), F3 (API), F4 (frontend) and F5 (benchmark against GDS and GraphHopper) done. See `docs/en/`.
 
 ![Bike route in Gdańsk, A*, English UI](docs/img/app-en.jpg)
@@ -10,9 +18,15 @@ Status: F0 (skeleton), F1 (import), F2 (algorithms), F3 (API), F4 (frontend) and
 A* route for the bike profile across Gdańsk: 5.85 km, 7 808 nodes settled, 12.3 ms search time. The map is © OpenStreetMap contributors.
 
 ## Run
-One click on Windows: double-click `start.cmd` in the repository root. It starts Neo4j, imports the graph on the first run (needs a Geofabrik `.osm.pbf` in `data/`), starts the API and the frontend, and opens http://localhost:4200. Needs Docker Desktop, JDK 21+ with Maven, and Node.js. Ports 8080 and 4200 must be free.
+You need Docker (Docker Desktop on Windows), JDK 21+ with Maven, and Node.js. Ports 8080 and 4200 must be free.
 
-Step by step:
+1. Clone the repository: `git clone https://github.com/tarka1939/Kartografia.git`, then `cd Kartografia`.
+2. Start Neo4j: `docker compose up -d --wait`.
+3. [Import the map](#import-and-serve). You do this once.
+4. On Windows, double-click `start.cmd` in the repository root. It starts Neo4j, the API and the frontend, and opens
+   http://localhost:4200. On other systems, start the [API](#import-and-serve) and the [frontend](#frontend) yourself.
+
+To build and test everything:
 ```bash
 docker compose up -d --wait        # Neo4j 5 + GDS (browser: http://localhost:7474)
 mvn -f backend verify              # backend build + tests
@@ -21,9 +35,9 @@ bash scripts/check-docs-parity.sh  # PL/EN docs have the same files
 ```
 
 ### Import and serve
-Put a Geofabrik extract (for example `pomorskie-latest.osm.pbf`) in `data/` (not committed), then write it to Neo4j once:
+Download `pomorskie-latest.osm.pbf` from [Geofabrik](https://download.geofabrik.de/europe/poland/pomorskie.html) into `data/` in the repository root (not committed), then write it to Neo4j once. The path starts with `../` because Maven runs the backend from `backend/`:
 ```bash
-mvn -f backend spring-boot:run -Dspring-boot.run.arguments="--import.file=data/pomorskie.osm.pbf --import.bbox=54.27,18.40,54.45,18.95 --spring.main.web-application-type=none"
+mvn -f backend spring-boot:run -Dspring-boot.run.arguments="--import.file=../data/pomorskie-latest.osm.pbf --import.bbox=54.27,18.40,54.45,18.95 --spring.main.web-application-type=none"
 ```
 Start the API (it loads the graph from Neo4j into memory at startup):
 ```bash

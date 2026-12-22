@@ -3,6 +3,14 @@
 Routing rowerowy i pieszy na grafie OpenStreetMap Gdańska w Neo4j, z własnymi implementacjami Dijkstry, A* i
 A* dwukierunkowego, porównanymi z Neo4j GDS i GraphHopperem. Wersja angielska: [README.md](README.md).
 
+## Jaki problem rozwiązuje
+Wyznaczenie trasy to przeszukanie dużego grafu (dla Gdańska ponad 160 tysięcy skrzyżowań), gdy ktoś czeka na wynik. Ten projekt pokazuje, od
+czego zależy szybkość takiego wyszukiwania. Zamienia dane OpenStreetMap w sieć rowerową i pieszą, wyznacza trasy
+algorytmami napisanymi od zera i mierzy je na tych samych zapytaniach co dwa uznane silniki. Każdy algorytm można
+wypróbować na mapie i zobaczyć, ile skrzyżowań musiał przeszukać.
+
+Technologie: Java 21, Spring Boot, Neo4j i Angular.
+
 Status: F0 (szkielet), F1 (import), F2 (algorytmy), F3 (API), F4 (frontend) i F5 (benchmark z GDS i GraphHopperem) zakończone. Zobacz `docs/pl/`.
 
 ![Trasa rowerowa w Gdańsku, A*, interfejs po polsku](docs/img/app-pl.jpg)
@@ -10,9 +18,15 @@ Status: F0 (szkielet), F1 (import), F2 (algorytmy), F3 (API), F4 (frontend) i F5
 Trasa A* dla profilu rowerowego przez Gdańsk: 5,85 km, 7 808 odwiedzonych węzłów, 12,3 ms wyszukiwania. Mapa © współtwórcy OpenStreetMap.
 
 ## Uruchomienie
-Jednym kliknięciem w Windows: dwukrotnie kliknij `start.cmd` w katalogu głównym repozytorium. Uruchamia Neo4j, przy pierwszym starcie importuje graf (potrzebny plik `.osm.pbf` z Geofabrik w `data/`), startuje API i frontend i otwiera http://localhost:4200. Wymaga Docker Desktop, JDK 21+ z Mavenem i Node.js. Porty 8080 i 4200 muszą być wolne.
+Potrzebne są Docker (w Windows: Docker Desktop), JDK 21+ z Mavenem i Node.js. Porty 8080 i 4200 muszą być wolne.
 
-Krok po kroku:
+1. Sklonuj repozytorium: `git clone https://github.com/tarka1939/Kartografia.git`, potem `cd Kartografia`.
+2. Uruchom Neo4j: `docker compose up -d --wait`.
+3. [Zaimportuj mapę](#import-i-serwowanie). Robi się to raz.
+4. W Windows dwukrotnie kliknij `start.cmd` w katalogu głównym repozytorium. Uruchamia Neo4j, API i frontend i otwiera
+   http://localhost:4200. W innych systemach uruchom [API](#import-i-serwowanie) i [frontend](#frontend) ręcznie.
+
+Budowanie i testy całości:
 ```bash
 docker compose up -d --wait        # Neo4j 5 + GDS (przeglądarka: http://localhost:7474)
 mvn -f backend verify              # budowanie i testy backendu
@@ -21,9 +35,9 @@ bash scripts/check-docs-parity.sh  # dokumentacja PL/EN ma te same pliki
 ```
 
 ### Import i serwowanie
-Umieść wyciąg z Geofabrik (np. `pomorskie-latest.osm.pbf`) w `data/` (nie jest w repo), a potem jednorazowo zapisz go do Neo4j:
+Pobierz `pomorskie-latest.osm.pbf` z [Geofabrik](https://download.geofabrik.de/europe/poland/pomorskie.html) do `data/` w katalogu głównym repozytorium (nie jest w repo), a potem jednorazowo zapisz go do Neo4j. Ścieżka zaczyna się od `../`, bo Maven uruchamia backend z katalogu `backend/`:
 ```bash
-mvn -f backend spring-boot:run -Dspring-boot.run.arguments="--import.file=data/pomorskie.osm.pbf --import.bbox=54.27,18.40,54.45,18.95 --spring.main.web-application-type=none"
+mvn -f backend spring-boot:run -Dspring-boot.run.arguments="--import.file=../data/pomorskie-latest.osm.pbf --import.bbox=54.27,18.40,54.45,18.95 --spring.main.web-application-type=none"
 ```
 Uruchom API (przy starcie ładuje graf z Neo4j do pamięci):
 ```bash
